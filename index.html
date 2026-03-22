@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Podcast Digest</title>
+<style>
+:root {
+    --bg:#fafafa;--card:#fff;--text:#1a1a1a;--text2:#6b7280;
+    --accent:#d93025;--accent-bg:#fce8e6;--border:#e5e7eb;--sidebar:340px;
+}
+@media(prefers-color-scheme:dark){
+    :root{--bg:#0a0a0a;--card:#141414;--text:#e5e5e5;--text2:#9ca3af;
+    --accent:#ef4444;--accent-bg:#1f1515;--border:#222;}
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+.layout{display:flex;height:100vh;height:100dvh}
+
+/* Sidebar */
+.sidebar{width:var(--sidebar);border-right:1px solid var(--border);
+    overflow-y:auto;background:var(--card);flex-shrink:0;
+    -webkit-overflow-scrolling:touch}
+.sidebar-head{padding:20px 16px 12px;border-bottom:1px solid var(--border);
+    position:sticky;top:0;background:var(--card);z-index:10}
+.sidebar-head h1{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.sidebar-head p{font-size:11px;color:var(--text2);margin-top:2px}
+.card{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;
+    transition:background .12s;position:relative}
+.card:hover{background:var(--accent-bg)}
+.card.active{border-left:3px solid var(--accent);background:var(--accent-bg);padding-left:13px}
+.card-source{font-size:10px;font-weight:700;color:var(--accent);
+    text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.card-title{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:3px}
+.card-date{font-size:10px;color:var(--text2)}
+.card-rating{position:absolute;top:12px;right:12px;font-size:12px}
+.card.rated-up{border-left-color:#22c55e}
+.card.rated-down{opacity:.5}
+
+/* Main */
+.main{flex:1;overflow-y:auto;padding:env(safe-area-inset-top,24px) 24px 80px;
+    -webkit-overflow-scrolling:touch}
+.article{max-width:640px;margin:0 auto}
+.meta{margin-bottom:20px;display:flex;gap:10px;align-items:center}
+.source{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.date{font-size:11px;color:var(--text2)}
+.body h1{font-size:24px;font-weight:800;line-height:1.2;letter-spacing:-.03em;margin-bottom:6px}
+.body h1+p{font-size:16px;color:var(--text2);font-weight:500;margin-bottom:16px}
+.body h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+    color:var(--accent);margin-top:24px;margin-bottom:6px;padding-bottom:5px;border-bottom:2px solid var(--accent)}
+.body hr{border:none;border-top:1px solid var(--border);margin:16px 0}
+.body p{font-size:15px;margin-bottom:10px;line-height:1.6}
+.body ul{margin:10px 0;padding:0;list-style:none}
+.body li{font-size:14px;margin-bottom:8px;padding-left:14px;position:relative;line-height:1.5}
+.body li::before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:700}
+.body strong{font-weight:700}
+
+/* Feedback */
+.feedback{margin-top:32px;padding:20px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.feedback-label{font-size:13px;font-weight:600;margin-bottom:10px}
+.feedback-buttons{display:flex;gap:8px;margin-bottom:10px}
+.fb-btn{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);
+    background:var(--bg);font-size:20px;cursor:pointer;transition:all .15s}
+.fb-btn:hover{background:var(--accent-bg);transform:scale(1.1)}
+.fb-btn.fb-active{background:var(--accent-bg);border-color:var(--accent);transform:scale(1.1)}
+.fb-note{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;
+    background:var(--bg);color:var(--text);font-size:13px;font-family:inherit;
+    resize:vertical;min-height:44px;max-height:120px}
+.fb-note::placeholder{color:var(--text2)}
+.fb-saved{font-size:11px;color:#22c55e;margin-top:6px;opacity:0;transition:opacity .3s}
+.fb-saved.show{opacity:1}
+
+/* Mobile */
+@media(max-width:768px){
+    .layout{flex-direction:column}
+    .sidebar{width:100%;height:auto;max-height:38dvh;border-right:none;border-bottom:1px solid var(--border)}
+    .main{padding:20px 16px 80px}
+    .body h1{font-size:20px}
+}
+
+/* Empty */
+.empty{text-align:center;padding:60px 24px;color:var(--text2)}
+</style>
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="sidebar-head">
+            <h1>Podcast Digest</h1>
+            <p>1 artikelen</p>
+        </div>
+        
+        <div class="card active " data-index="0" data-id="3f3e417f21e5" onclick="show(0)">
+            <div class="card-source">Wat gebeurt er eigenlijk in je hoofd? (SUE)</div>
+            <div class="card-title">Odido's reputatie-ramkoers</div>
+            <div class="card-date">2026-03-10T11:25:12</div>
+            
+        </div>
+    </nav>
+    <main class="main">
+        
+        <article class="article" id="a-0" style="display:block">
+            <div class="meta">
+                <span class="source">Wat gebeurt er eigenlijk in je hoofd? (SUE)</span>
+                <span class="date">2026-03-10T11:25:12</span>
+            </div>
+            <div class="body"><h1>Odido's reputatie-ramkoers</h1>
+
+<strong>Odido's datalek toont waarom cybersecurity-experts het verkeerde advies gaven — rationeel denken werkt niet bij reputatiecrises.</strong>
+
+<hr>
+
+<h2>Waarom dit ertoe doet</h2>
+
+<p>Een helpdesk-medewerker valt voor social engineering. Hackers stelen klantdata. Cybersecurity-experts zeggen: "Betaal niet, we onderhandelen niet met criminelen." Odido volgt dit advies. Result: totale reputatieramp toen de data online komt.</p>
+
+<p>Rationeel advies. Catastrofale uitkomst.</p>
+
+<h2>Het grotere plaatje</h2>
+
+<p>Bedrijven denken cybersecurity is een technisch probleem. Maar elke menselijke interactie is een zwakke schakel. Social engineering werkt omdat onze hersenen niet zijn gemaakt voor deze bedreigingen. We helpen graag. We vertrouwen autoriteit. We maken fouten onder druk.</p>
+
+<p>De echte kwestie: wat doe je als het misgaat? Technische experts denken system 2 (rationeel). Klanten reageren system 1 (emotioneel).</p>
+
+<h2>De kern</h2>
+
+<ul><li><strong>Druppelgewijze onthulling doodt vertrouwen:</strong> Eerst "beperkte data", toen bankgegevens, toen paspoortdata. Elk nieuw detail stapelt op in ons brein — rationeel wordt het niet erger, emotioneel wel.</li>
+</ul>
+<ul><li><strong>"We zijn ook slachtoffer" werkt niet:</strong> Klanten denken niet "zielig voor Odido". Ze denken "ik vertrouwde jou mijn data toe, jij hebt gefaald."</li>
+</ul>
+<ul><li><strong>Cybersecurity-pakket als compensatie:</strong> Don't think of an elephant in actie. Het versterkt het beeld van "alles hier is onveilig" in plaats van het weg te nemen.</li>
+</ul>
+<ul><li><strong>De betaal-of-niet keuze:</strong> Macro gezien moeten bedrijven nooit betalen (anders blijft hacken rendabel). Micro gezien had betalen vertrouwen getoond — "we doen er alles aan voor jullie data."</li>
+</ul>
+<h2>Wat er niet gezegd werd</h2>
+
+<p>Dit was geen puur technisch falen. Odido had in 2025 al €1,5 miljoen boete gekregen voor "onvoldoende beveiliging." Red teaming (ethische hackers inhuren) had dit scenario waarschijnlijk blootgelegd via dezelfde helpdesk-route.</p>
+
+<p>Het probleem zit dieper: bedrijven investeren in technologie maar niet in menselijke factoren.</p>
+
+<h2>Erik's take</h2>
+
+<p>Bij ilionx zien we dit bij AI-adoptie: rationele argumenten (efficiëntie, kostenbesparing) botsen met emotionele weerstanden (angst, identiteit, controle). Hetzelfde bij cybersecurity — technische maatregelen zijn zinloos zonder behavioral design.</p>
+
+<p>Odido's communicatie toont waarom POV-development zo cruciaal is. Zonder heldere positie over wat je vertegenwoordigt, reageer je alleen maar. Dan wordt elk nieuw feit een nieuw probleem.</p>
+
+<h2>Onthoud dit</h2>
+
+<p>De menselijke factor is niet je zwakste schakel — het is je énige schakel. Investeer daar.</p>
+
+<hr></div>
+            <div class="feedback" data-id="3f3e417f21e5">
+                <div class="feedback-label">Wat vond je ervan?</div>
+                <div class="feedback-buttons">
+                    <button class="fb-btn " onclick="rate('3f3e417f21e5','up',this)" title="Goed">👍</button>
+                    <button class="fb-btn " onclick="rate('3f3e417f21e5','down',this)" title="Minder">👎</button>
+                </div>
+                <textarea class="fb-note" placeholder="Waarom? (optioneel)" onblur="saveNote('3f3e417f21e5',this)"></textarea>
+            </div>
+        </article>
+    </main>
+</div>
+<script>
+// State
+let feedbackData = {"ratings": {}, "notes": {}};
+
+function show(i) {
+    document.querySelectorAll('.article').forEach(a=>a.style.display='none');
+    document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+    const el = document.getElementById('a-'+i);
+    const card = document.querySelector('[data-index="'+i+'"]');
+    if(el) el.style.display='block';
+    if(card) card.classList.add('active');
+    document.querySelector('.main').scrollTop=0;
+}
+
+function rate(id, rating, btn) {
+    // Toggle
+    const current = feedbackData.ratings[id];
+    if(current === rating) {
+        delete feedbackData.ratings[id];
+        btn.classList.remove('fb-active');
+    } else {
+        feedbackData.ratings[id] = rating;
+        // Reset siblings
+        btn.parentElement.querySelectorAll('.fb-btn').forEach(b=>b.classList.remove('fb-active'));
+        btn.classList.add('fb-active');
+    }
+    // Update card
+    const card = document.querySelector('.card[data-id="'+id+'"]');
+    if(card) {
+        card.classList.remove('rated-up','rated-down');
+        const r = feedbackData.ratings[id];
+        if(r) card.classList.add('rated-'+r);
+        const badge = card.querySelector('.card-rating');
+        if(badge) badge.textContent = r === 'up' ? '👍' : r === 'down' ? '👎' : '';
+    }
+    persistFeedback();
+}
+
+function saveNote(id, el) {
+    const note = el.value.trim();
+    if(!feedbackData.notes) feedbackData.notes = {};
+    if(note) feedbackData.notes[id] = note;
+    else delete feedbackData.notes[id];
+    persistFeedback();
+    // Show saved indicator
+    let saved = el.parentElement.querySelector('.fb-saved');
+    if(!saved) {
+        saved = document.createElement('div');
+        saved.className = 'fb-saved';
+        saved.textContent = '✓ Opgeslagen';
+        el.parentElement.appendChild(saved);
+    }
+    saved.classList.add('show');
+    setTimeout(()=>saved.classList.remove('show'), 2000);
+}
+
+function persistFeedback() {
+    // Save to localStorage (synced back to file via CLI)
+    localStorage.setItem('podcast-feedback', JSON.stringify(feedbackData));
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e => {
+    const active = document.querySelector('.card.active');
+    if(!active) return;
+    const idx = parseInt(active.dataset.index);
+    if(e.key==='ArrowDown'||e.key==='j') { e.preventDefault(); show(idx+1); }
+    if(e.key==='ArrowUp'||e.key==='k') { e.preventDefault(); if(idx>0) show(idx-1); }
+});
+
+// Load from localStorage on init
+const stored = localStorage.getItem('podcast-feedback');
+if(stored) {
+    try {
+        const parsed = JSON.parse(stored);
+        // Merge — localStorage wins
+        Object.assign(feedbackData.ratings, parsed.ratings||{});
+        Object.assign(feedbackData.notes, parsed.notes||{});
+    } catch(e) {}
+}
+</script>
+</body>
+</html>

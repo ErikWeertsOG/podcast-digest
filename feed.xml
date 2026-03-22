@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Podcast Digest</title>
+    <description>Erik's podcast artikelen</description>
+    <language>nl</language>
+    <item>
+      <title>186 Odido-hack: Wat gebeurt er eigenlijk in je hoofd? (SUE)</title>
+      <description><![CDATA[<h1>Odido's reputatie-ramkoers</h1>
+
+<strong>Odido's datalek toont waarom cybersecurity-experts het verkeerde advies gaven — rationeel denken werkt niet bij reputatiecrises.</strong>
+
+<hr>
+
+<h2>Waarom dit ertoe doet</h2>
+
+<p>Een helpdesk-medewerker valt voor social engineering. Hackers stelen klantdata. Cybersecurity-experts zeggen: "Betaal niet, we onderhandelen niet met criminelen." Odido volgt dit advies. Result: totale reputatieramp toen de data online komt.</p>
+
+<p>Rationeel advies. Catastrofale uitkomst.</p>
+
+<h2>Het grotere plaatje</h2>
+
+<p>Bedrijven denken cybersecurity is een technisch probleem. Maar elke menselijke interactie is een zwakke schakel. Social engineering werkt omdat onze hersenen niet zijn gemaakt voor deze bedreigingen. We helpen graag. We vertrouwen autoriteit. We maken fouten onder druk.</p>
+
+<p>De echte kwestie: wat doe je als het misgaat? Technische experts denken system 2 (rationeel). Klanten reageren system 1 (emotioneel).</p>
+
+<h2>De kern</h2>
+
+<ul><li><strong>Druppelgewijze onthulling doodt vertrouwen:</strong> Eerst "beperkte data", toen bankgegevens, toen paspoortdata. Elk nieuw detail stapelt op in ons brein — rationeel wordt het niet erger, emotioneel wel.</li>
+</ul>
+<ul><li><strong>"We zijn ook slachtoffer" werkt niet:</strong> Klanten denken niet "zielig voor Odido". Ze denken "ik vertrouwde jou mijn data toe, jij hebt gefaald."</li>
+</ul>
+<ul><li><strong>Cybersecurity-pakket als compensatie:</strong> Don't think of an elephant in actie. Het versterkt het beeld van "alles hier is onveilig" in plaats van het weg te nemen.</li>
+</ul>
+<ul><li><strong>De betaal-of-niet keuze:</strong> Macro gezien moeten bedrijven nooit betalen (anders blijft hacken rendabel). Micro gezien had betalen vertrouwen getoond — "we doen er alles aan voor jullie data."</li>
+</ul>
+<h2>Wat er niet gezegd werd</h2>
+
+<p>Dit was geen puur technisch falen. Odido had in 2025 al €1,5 miljoen boete gekregen voor "onvoldoende beveiliging." Red teaming (ethische hackers inhuren) had dit scenario waarschijnlijk blootgelegd via dezelfde helpdesk-route.</p>
+
+<p>Het probleem zit dieper: bedrijven investeren in technologie maar niet in menselijke factoren.</p>
+
+<h2>Erik's take</h2>
+
+<p>Bij ilionx zien we dit bij AI-adoptie: rationele argumenten (efficiëntie, kostenbesparing) botsen met emotionele weerstanden (angst, identiteit, controle). Hetzelfde bij cybersecurity — technische maatregelen zijn zinloos zonder behavioral design.</p>
+
+<p>Odido's communicatie toont waarom POV-development zo cruciaal is. Zonder heldere positie over wat je vertegenwoordigt, reageer je alleen maar. Dan wordt elk nieuw feit een nieuw probleem.</p>
+
+<h2>Onthoud dit</h2>
+
+<p>De menselijke factor is niet je zwakste schakel — het is je énige schakel. Investeer daar.</p>
+
+<hr>]]></description>
+      <pubDate>2026-03-10T11:25:12</pubDate>
+      <guid>3f3e417f21e5</guid>
+    </item>
+  </channel>
+</rss>
